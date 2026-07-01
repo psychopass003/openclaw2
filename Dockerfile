@@ -12,7 +12,7 @@ COPY requirements.txt .
 # CPU-only build of llama-cpp-python, no CUDA -- matches the 2vCPU/16GB box
 RUN CMAKE_ARGS="-DGGML_NATIVE=OFF" pip install --no-cache-dir -r requirements.txt
 
-COPY app/ /app/app/
+COPY main.py agent.py storage.py auth.py /app/
 COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 
 # HF Spaces always run as a non-root user with uid 1000
