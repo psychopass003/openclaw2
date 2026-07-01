@@ -1,0 +1,15 @@
+# Never commit local env/secret files -- secrets live ONLY in HF Space
+# Settings > Variables and secrets, injected at runtime.
+.env
+.env.*
+*.key
+*.pem
+secrets/
+
+# Runtime/ephemeral data -- these live on the container disk or the
+# bucket-backed /data mount, never in the repo.
+__pycache__/
+*.pyc
+/data/
+*.sqlite3
+*.log

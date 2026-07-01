@@ -1,0 +1,14 @@
+name: keep-space-warm
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the Space
+        # Replace with your actual Space URL, e.g.
+        # https://<your-username>-<your-space-name>.hf.space/
+        run: curl -fsS "https://REPLACE-ME.hf.space/" > /dev/null
